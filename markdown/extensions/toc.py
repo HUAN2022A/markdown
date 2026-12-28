@@ -307,8 +307,7 @@ class TocTreeprocessor(Treeprocessor):
     def replace_marker(self, root: etree.Element, elem: etree.Element) -> None:
         """ Replace marker with elem. """
         for (p, c) in self.iterparent(root):
-            text = ''.join(c.itertext()).strip()
-            if not text:
+            if not self.md.is_block_level(c.tag):
                 continue
 
             # To keep the output from screwing up the

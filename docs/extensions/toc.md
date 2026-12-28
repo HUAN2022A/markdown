@@ -44,7 +44,8 @@ extensions: [toc]
 
 Place a marker in the document where you would like the Table of Contents to
 appear. Then, a nested list of all the headers in the document will replace the
-marker. The marker defaults to `[TOC]`.
+marker. The marker defaults to `[TOC]`. Place it in a paragraph by itself.
+Marker text inside a link or emphasis is preserved.
 
 ``` md-render
 ---

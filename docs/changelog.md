@@ -16,6 +16,8 @@ See the [Contributing Guide](contributing.md) for details.
 
 ### Fixed
 
+* The `toc` extension now preserves inline text matching the marker, such as
+  a link label, along with the text that follows it (#103).
 * The `admonition` extension now checks for `admonition` as a distinct class
   name instead of matching any class containing `admonition`, so an indented
   block after a `div` such as `<div class="not-admonition">` is no longer

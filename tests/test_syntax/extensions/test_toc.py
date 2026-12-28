@@ -1310,6 +1310,19 @@ class TestTOC(TestCase):
             extensions=[TocExtension(permalink=True)]
         )
 
+    def testTOCMarkerInEmphasis(self):
+        self.assertMarkdownRenders(
+            'Read **[TOC]** next.',
+            '<p>Read <strong>[TOC]</strong> next.</p>'
+        )
+
+    def testCustomTOCMarkerInLink(self):
+        self.assertMarkdownRenders(
+            'See [Contents](index.md) for details.',
+            '<p>See <a href="index.md">Contents</a> for details.</p>',
+            extensions=[TocExtension(marker='Contents')]
+        )
+
     def testNl2brCompatibility(self):
         self.assertMarkdownRenders(
             '[TOC]\ntext',
